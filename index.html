@@ -73,12 +73,55 @@ h1 span{display:block}
 .scrim.open{opacity:1;pointer-events:auto}
 footer{margin-top:40px;color:var(--mute);font-size:13px}
 
+/* ---------- Gift wrap intro ---------- */
+#gift{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer}
+#gift .paper{position:absolute;top:0;bottom:0;width:50.5%;background-color:#e8341a;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Crect x='12' y='6' width='4' height='16' rx='2'/%3E%3Crect x='6' y='12' width='16' height='4' rx='2'/%3E%3Ccircle cx='42' cy='42' r='3'/%3E%3C/g%3E%3Ccircle cx='42' cy='14' r='2' fill='%23ffd400'/%3E%3Ccircle cx='14' cy='42' r='2' fill='%23ffd400'/%3E%3C/svg%3E");
+  transition:transform .9s cubic-bezier(.7,0,.25,1)}
+#gift .l{left:0;box-shadow:inset -18px 0 30px -20px rgba(0,0,0,.45)}
+#gift .r{right:0;box-shadow:inset 18px 0 30px -20px rgba(0,0,0,.45)}
+#gift .rib{position:absolute;background:#ffd400;box-shadow:0 0 0 3px #f0b400 inset;transition:transform .7s cubic-bezier(.7,0,.3,1)}
+#gift .v{left:calc(50% - 34px);width:68px;top:0;bottom:0}
+#gift .h{top:calc(50% - 34px);height:68px;left:0;right:0}
+#gift .bow{position:absolute;left:50%;top:50%;width:min(340px,70vw);transform:translate(-50%,-56%);overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+#gift .bow g{transform-box:fill-box;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .6s}
+#gift .lp{transform-origin:100% 50%}#gift .rp{transform-origin:0 50%}
+#gift .lt{transform-origin:100% 0}#gift .rt{transform-origin:0 0}#gift .kn{transform-origin:50% 50%}
+#gift .tag{position:absolute;left:calc(50% + 40px);top:calc(50% + 46px);background:#fff;color:#111;padding:14px 22px 14px 30px;border-radius:4px 14px 14px 4px;transform:rotate(-7deg);transform-origin:0 0;font-weight:900;font-stretch:125%;font-size:clamp(18px,2.2vw,26px);line-height:1.1;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .5s}
+#gift .tag::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#e8341a}
+#gift .tag small{display:block;font-weight:500;font-stretch:100%;font-size:14px;color:#5d5d58;margin-top:4px}
+#gift .hintx{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#fff;font-weight:700;font-size:14px;transition:opacity .4s}
+#gift.untie .lp{transform:rotate(-70deg) scale(.15);opacity:0}
+#gift.untie .rp{transform:rotate(70deg) scale(.15);opacity:0}
+#gift.untie .kn{transform:scale(0);opacity:0}
+#gift.untie .lt{transform:translate(-40px,110vh) rotate(-50deg)}
+#gift.untie .rt{transform:translate(40px,110vh) rotate(50deg)}
+#gift.untie .tag{transform:translate(0,110vh) rotate(30deg)}
+#gift.untie .hintx{opacity:0}
+#gift.slide .v{transform:translateY(-105%)}
+#gift.slide .h{transform:translateX(105%)}
+#gift.open .l{transform:translateX(-101%)}
+#gift.open .r{transform:translateX(101%)}
+body.wrapped{overflow:hidden}
 @media(max-width:1080px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header{grid-template-columns:1fr}.tools{justify-content:flex-start}.rack{grid-template-columns:1fr}.env{height:600px}}
-@media(prefers-reduced-motion:reduce){.card,.panel{transition:none}.card.in{transform:none;opacity:.4}}
+@media(prefers-reduced-motion:reduce){.card,.panel,#gift *{transition:none!important}#gift{transition:opacity .4s}#gift.open{opacity:0}.card.in{transform:none;opacity:.4}}
 </style>
 </head>
-<body>
+<body class="wrapped">
+<div id="gift" aria-hidden="true">
+  <div class="paper l"></div><div class="paper r"></div>
+  <div class="rib v"></div><div class="rib h"></div>
+  <svg class="bow" viewBox="0 0 260 200" aria-hidden="true">
+    <g class="lt"><path d="M122 104 L84 196 L100 186 L110 200 L136 108Z" fill="#ffd400" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/></g>
+    <g class="rt"><path d="M138 104 L176 196 L160 186 L150 200 L124 108Z" fill="#ffd400" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/></g>
+    <g class="lp"><path d="M126 96 C78 18 14 30 22 84 C28 128 82 120 126 100Z" fill="#ffd400" stroke="#e0a800" stroke-width="3"/><path d="M118 96 C84 52 44 50 42 82" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="rp"><path d="M134 96 C182 18 246 30 238 84 C232 128 178 120 134 100Z" fill="#ffd400" stroke="#e0a800" stroke-width="3"/><path d="M142 96 C176 52 216 50 218 82" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="kn"><rect x="110" y="80" width="40" height="38" rx="12" fill="#ffd400" stroke="#e0a800" stroke-width="3"/></g>
+  </svg>
+  <div class="tag"><span data-t="tag">Merry Christmas, Zosia</span><small data-t="tagfrom">a little lab of inspiration, just for you</small></div>
+  <div class="hintx" data-t="unwrap">Unwrapping…</div>
+</div>
 <div class="wrap">
   <header>
     <div>
@@ -120,13 +163,13 @@ const T = {
       saved:"Saved",shuffle:"Shuffle all",folder:"Saved inspo",close:"Close",save:"Save",isSaved:"Saved ✓",pin:"Pinterest",open:"Open",remove:"Remove",
       fonts:"Fonts",colours:"Colours",poster:"Poster",comp:"Composition",loading:"Opening the envelope…",
       error:"Couldn't reach Pinterest. Click to try again.",empty:"Nothing saved yet. Press Save under a pin you love.",
-      foot:"Made with love for Zosia. Pins come from public Pinterest boards and belong to their creators.",tip:"Click the card for a new one",
+      foot:"Made with love for Zosia. Pins come from public Pinterest boards and belong to their creators.",tip:"Click the card for a new one",tag:"Merry Christmas, Zosia",tagfrom:"a little lab of inspiration, just for you",unwrap:"Unwrapping… (click to open now)",
       warn:"Heads up: this folder lives in this browser, like a sticky note on this laptop. Clear your browsing data or switch computers and it vanishes faster than a client asking for “one tiny change”. Pins saved to your own Pinterest boards stay put forever."},
   pl:{how:"Cztery koperty, cztery rodzaje inspiracji. Kliknij kartę, żeby wyciągnąć nowy pin z Pinteresta. „Przetasuj wszystko” odświeża wszystkie koperty naraz. Coś ci się spodobało? Zapisz to w swoim folderze tutaj albo na swoich tablicach na Pintereście.",
       saved:"Zapisane",shuffle:"Przetasuj wszystko",folder:"Zapisane inspiracje",close:"Zamknij",save:"Zapisz",isSaved:"Zapisano ✓",pin:"Pinterest",open:"Otwórz",remove:"Usuń",
       fonts:"Fonty",colours:"Kolory",poster:"Plakat",comp:"Kompozycja",loading:"Otwieram kopertę…",
       error:"Nie udało się połączyć z Pinterestem. Kliknij, aby spróbować ponownie.",empty:"Nic tu jeszcze nie ma. Kliknij „Zapisz” pod pinem, który ci się podoba.",
-      foot:"Zrobione z miłością dla Zosi. Piny pochodzą z publicznych tablic na Pintereście i należą do ich autorów.",tip:"Kliknij kartę, by wylosować nową",
+      foot:"Zrobione z miłością dla Zosi. Piny pochodzą z publicznych tablic na Pintereście i należą do ich autorów.",tip:"Kliknij kartę, by wylosować nową",tag:"Wesołych Świąt, Zosiu",tagfrom:"małe laboratorium inspiracji, tylko dla Ciebie",unwrap:"Rozpakowuję… (kliknij, by otworzyć od razu)",
       warn:"Uwaga: ten folder mieszka w tej przeglądarce, jak karteczka przyklejona do laptopa. Wyczyść dane przeglądania albo zmień komputer, a zniknie szybciej, niż klient zdąży powiedzieć „jeszcze tylko jedna mała poprawka”. Piny zapisane na Twoich tablicach na Pintereście zostają na zawsze."}
 };
 
@@ -276,7 +319,20 @@ el('#scrim').addEventListener('click',()=>panel(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
 
 applyLang();
-SECTIONS.forEach(s=>deal(s.id));
+const firstDeal=Promise.all(SECTIONS.map(s=>deal(s.id)));
+
+/* ---------- Unwrap the present: bow unties, ribbons slide off, paper opens ---------- */
+const gift=el('#gift'); let unwrapped=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function unwrap(){
+  if(unwrapped) return; unwrapped=true;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm){gift.classList.add('untie'); await sleep(650); gift.classList.add('slide'); await sleep(550)}
+  gift.classList.add('open'); document.body.classList.remove('wrapped');
+  await sleep(calm?450:950); gift.remove();
+}
+gift.addEventListener('click',unwrap);
+Promise.all([sleep(1400),Promise.race([firstDeal,sleep(4500)])]).then(unwrap);
 }
 </script>
 </body>
