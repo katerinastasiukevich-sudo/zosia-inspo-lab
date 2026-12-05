@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zosia's Inspo Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet white desk, loud envelopes. The pins are the stars.
+   IDEA: a designer's mail rack: four coloured envelopes, each holding one card of inspiration.
+   PICTURE: the envelopes themselves, card pulled out, swapped on click.
+   COLOUR and TYPE: white ground, black ink; envelopes in electric blue, signal red, yellow, hot pink. Archivo, wide and black for titles.
+   LAYOUT: big title and how-to, one row of four envelopes, saved folder slides in from the right. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf8,#111111);--ink:light-dark(#111111,#f4f4ef);--mute:light-dark(#5d5d58,#a9a9a2);
+  --card:light-dark(#ffffff,#1d1d1c);--line:light-dark(#e3e3dd,#2d2d2b);
+  --fonts:#2f3dff;--colours:#ff4a1c;--poster:#ffd400;--comp:#ff3fa4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--fonts);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(24px,3vw,44px) max(4vw,16px) 48px}
+
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{margin:0;font-size:clamp(44px,6.4vw,92px);line-height:.92;font-weight:900;font-stretch:125%;letter-spacing:-.02em;text-wrap:balance}
+h1 span{display:block}
+.how{max-width:56ch;color:var(--mute);margin:14px 0 0;font-size:17px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{background:var(--colours);color:#fff;border-radius:999px;font-size:13px;padding:1px 8px}
+
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
+.env{position:relative;height:510px;--c:var(--fonts);--on:#fff}
+.env[data-s=colours]{--c:var(--colours)}
+.env[data-s=poster]{--c:var(--poster);--on:#111}
+.env[data-s=comp]{--c:var(--comp)}
+.back{position:absolute;inset:110px 0 0;background:var(--c);border-radius:6px;filter:brightness(.82)}
+.flap{position:absolute;left:0;right:0;top:20px;height:92px;background:var(--c);filter:brightness(.7);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.card{position:absolute;left:16px;right:16px;top:44px;bottom:64px;background:var(--card);border-radius:4px;padding:12px 12px 96px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);border:0;cursor:pointer;transition:transform .42s cubic-bezier(.6,0,.3,1);display:block;width:auto;text-align:left}
+.card.in{transform:translateY(64%)}
+.pic{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:light-dark(#f2f2ee,#262624);border-radius:2px}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic p{margin:0;padding:16px;text-align:center;color:var(--mute);font-size:14px}
+.front{position:absolute;left:0;right:0;bottom:0;height:170px;background:var(--c);color:var(--on);border-radius:0 0 6px 6px;clip-path:polygon(0 0,50% 30%,100% 0,100% 100%,0 100%);padding:62px 16px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;pointer-events:none}
+.front h2{margin:0;font-size:clamp(24px,2.1vw,32px);line-height:1;font-weight:900;font-stretch:125%;letter-spacing:-.01em}
+.acts{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.mini{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:14px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+.mini[aria-pressed=true]{background:var(--on);color:var(--c)}
+.hint{position:absolute;top:0;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+
+.panel{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--bg);border-left:2px solid var(--ink);transform:translateX(102%);transition:transform .35s ease;z-index:10;display:flex;flex-direction:column}
+.panel.open{transform:none}
+.panel header{padding:24px;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line)}
+.panel h3{margin:0;font-size:32px;font-weight:900;font-stretch:125%;line-height:1}
+.grid{padding:24px;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+.sv img{width:100%;height:auto;display:block;border-radius:2px}
+.sv .tag{display:inline-block;margin:8px 0 4px;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--c);color:var(--on)}
+.sv .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sv .row a,.sv .row button{font-size:13px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:none;display:inline-flex;align-items:center;text-decoration:none}
+.note{margin:16px 24px 0;padding:12px 14px;border:2px dashed var(--ink);border-radius:6px;font-size:14px;line-height:1.45}
+.empty{grid-column:1/-1;color:var(--mute);padding:40px 0;text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+.scrim.open{opacity:1;pointer-events:auto}
+footer{margin-top:40px;color:var(--mute);font-size:13px}
+
+@media(max-width:1080px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{grid-template-columns:1fr}.tools{justify-content:flex-start}.rack{grid-template-columns:1fr}.env{height:600px}}
+@media(prefers-reduced-motion:reduce){.card,.panel{transition:none}.card.in{transform:none;opacity:.4}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>Zosia's</span><span>Inspo Lab</span></h1>
+      <p class="how" data-t="how">Four envelopes, four kinds of inspiration. Click a card to pull a new pin from Pinterest. Shuffle all refreshes every envelope at once. Love one? Save it to your folder here, or to your own Pinterest boards.</p>
+    </div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+      <button class="btn" id="openSaved" type="button"><span data-t="saved">Saved</span> <span class="count" id="count">0</span></button>
+      <button class="btn solid" id="shuffle" type="button" data-t="shuffle">Shuffle all</button>
+    </div>
+  </header>
+
+  <main class="rack" id="rack"></main>
+  <footer data-t="foot">Made with love for Zosia. Pins come from public Pinterest boards and belong to their creators.</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true" aria-labelledby="savedTitle">
+  <header><h3 id="savedTitle" data-t="folder">Saved inspo</h3><button class="btn" id="closeSaved" type="button" data-t="close">Close</button></header>
+  <p class="note" data-t="warn"></p>
+  <div class="grid" id="savedGrid"></div>
+</aside>
+
+<script>
+{
+/* ---------- Where the pins come from: public Pinterest boards per envelope ---------- */
+/* Default board list; boards.json (refreshed weekly) replaces it when it loads */
+let SECTIONS = [{"id": "fonts", "boards": ["kate_plows/typeface-posters", "hanfredz/font-poster", "timuth/font-type-poster"]}, {"id": "colours", "boards": ["creativeartlaura/color-palettes", "sarahrenaeclark/color-palettes", "jennpeters408/color-palettes", "irenepouwnl/color-palettesinspiration", "sheepishness/colour-palettes"]}, {"id": "poster", "boards": ["canva/poster-designs", "anniriitta/posters", "didi_kasa/graphic-design-posters", "lpyply/abstract-poster", "dutchdesignsaus/pinprint"]}, {"id": "comp", "boards": ["dianadeeosborne/great-photo-compositions", "oscarleos/composition", "burdevelyn/photo-compositions", "yangvue/photography-composition"]}];
+const boardsReady = fetch('boards.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.sections) SECTIONS=SECTIONS.map(s=>({id:s.id,boards:(Array.isArray(j.sections[s.id])&&j.sections[s.id].length)?j.sections[s.id].map(String):s.boards}));
+}).catch(()=>{});
+
+const T = {
+  en:{how:"Four envelopes, four kinds of inspiration. Click a card to pull a new pin from Pinterest. Shuffle all refreshes every envelope at once. Love one? Save it to your folder here, or to your own Pinterest boards.",
+      saved:"Saved",shuffle:"Shuffle all",folder:"Saved inspo",close:"Close",save:"Save",isSaved:"Saved ✓",pin:"Pinterest",open:"Open",remove:"Remove",
+      fonts:"Fonts",colours:"Colours",poster:"Poster",comp:"Composition",loading:"Opening the envelope…",
+      error:"Couldn't reach Pinterest. Click to try again.",empty:"Nothing saved yet. Press Save under a pin you love.",
+      foot:"Made with love for Zosia. Pins come from public Pinterest boards and belong to their creators.",tip:"Click the card for a new one",
+      warn:"Heads up: this folder lives in this browser, like a sticky note on this laptop. Clear your browsing data or switch computers and it vanishes faster than a client asking for “one tiny change”. Pins saved to your own Pinterest boards stay put forever."},
+  pl:{how:"Cztery koperty, cztery rodzaje inspiracji. Kliknij kartę, żeby wyciągnąć nowy pin z Pinteresta. „Przetasuj wszystko” odświeża wszystkie koperty naraz. Coś ci się spodobało? Zapisz to w swoim folderze tutaj albo na swoich tablicach na Pintereście.",
+      saved:"Zapisane",shuffle:"Przetasuj wszystko",folder:"Zapisane inspiracje",close:"Zamknij",save:"Zapisz",isSaved:"Zapisano ✓",pin:"Pinterest",open:"Otwórz",remove:"Usuń",
+      fonts:"Fonty",colours:"Kolory",poster:"Plakat",comp:"Kompozycja",loading:"Otwieram kopertę…",
+      error:"Nie udało się połączyć z Pinterestem. Kliknij, aby spróbować ponownie.",empty:"Nic tu jeszcze nie ma. Kliknij „Zapisz” pod pinem, który ci się podoba.",
+      foot:"Zrobione z miłością dla Zosi. Piny pochodzą z publicznych tablic na Pintereście i należą do ich autorów.",tip:"Kliknij kartę, by wylosować nową",
+      warn:"Uwaga: ten folder mieszka w tej przeglądarce, jak karteczka przyklejona do laptopa. Wyczyść dane przeglądania albo zmień komputer, a zniknie szybciej, niż klient zdąży powiedzieć „jeszcze tylko jedna mała poprawka”. Piny zapisane na Twoich tablicach na Pintereście zostają na zawsze."}
+};
+
+const store = {
+  get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+let lang = store.get('zil-lang','en');
+let saved = store.get('zil-saved',[]);
+const t = k => T[lang][k] || k;
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pinUrl = id => 'https://www.pinterest.com/pin/'+encodeURIComponent(id)+'/';
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+/* ---------- Pinterest widget feed (JSONP, the same feed Pinterest's own board widget uses) ---------- */
+function jsonp(url){
+  return new Promise((res,rej)=>{
+    const cb='zil'+Math.random().toString(36).slice(2), s=document.createElement('script');
+    const done=()=>{clearTimeout(timer);delete window[cb];s.remove()};
+    const timer=setTimeout(()=>{done();rej(new Error('timeout'))},9000);
+    window[cb]=d=>{done();res(d)};
+    s.onerror=()=>{done();rej(new Error('load'))};
+    s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;
+    document.head.appendChild(s);
+  });
+}
+function bestImage(images){
+  if(!images) return '';
+  const im = images['564x']||images['736x']||images['474x']||images['237x']||Object.values(images)[0];
+  return im ? String(im.url).replace('/237x/','/564x/') : '';
+}
+function demoPins(sec){
+  const cols={fonts:'#2f3dff',colours:'#ff4a1c',poster:'#ffd400',comp:'#ff3fa4'}[sec];
+  return Array.from({length:12},(_,i)=>{
+    const h=Math.round(Math.random()*360);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${500+i*20}"><rect width="100%" height="100%" fill="hsl(${h} 30% 92%)"/><circle cx="200" cy="230" r="${90+i*6}" fill="${cols}"/><text x="30" y="80" font-family="Arial" font-weight="900" font-size="54" fill="#111">Demo ${i+1}</text></svg>`;
+    return {id:'demo-'+sec+'-'+i,img:'data:image/svg+xml,'+encodeURIComponent(svg),desc:'Demo pin '+(i+1)};
+  });
+}
+const pools={}, seen={};
+async function loadPool(sec){
+  if(pools[sec.id]?.length) return pools[sec.id];
+  if(DEMO) return pools[sec.id]=demoPins(sec.id);
+  await boardsReady; sec=SECTIONS.find(x=>x.id===sec.id);
+  const results = await Promise.allSettled(sec.boards.filter(b=>/^[\w.-]+\/[\w%.-]+$/.test(b)).map(b=>jsonp('https://widgets.pinterest.com/v3/pidgets/boards/'+b+'/pins/')));
+  const map=new Map();
+  for(const r of results){
+    const pins=r.status==='fulfilled' ? (r.value?.data?.pins||[]) : [];
+    for(const p of pins){const img=bestImage(p.images); if(p.id&&img) map.set(String(p.id),{id:String(p.id),img,desc:p.description||''})}
+  }
+  return pools[sec.id]=[...map.values()];
+}
+function pick(sec){
+  const pool=pools[sec]||[]; seen[sec]=seen[sec]||new Set();
+  let left=pool.filter(p=>!seen[sec].has(p.id));
+  if(!left.length){seen[sec].clear(); left=pool.filter(p=>p.id!==current[sec]?.id)}
+  const p=left[Math.floor(Math.random()*left.length)]; if(p) seen[sec].add(p.id); return p;
+}
+
+/* ---------- Envelopes ---------- */
+const current={};
+const rack=document.getElementById('rack');
+rack.innerHTML=SECTIONS.map(s=>`
+  <article class="env" data-s="${s.id}">
+    <div class="hint" data-t="tip">${esc(t('tip'))}</div>
+    <div class="flap"></div><div class="back"></div>
+    <button class="card" type="button" data-shuffle="${s.id}" aria-label="${esc(t(s.id))}"><div class="pic"><p>${esc(t('loading'))}</p></div></button>
+    <div class="front">
+      <h2 data-t="${s.id}">${esc(t(s.id))}</h2>
+      <div class="acts">
+        <button class="mini" type="button" data-save="${s.id}" aria-pressed="false">${esc(t('save'))}</button>
+        <a class="mini" data-pin="${s.id}" href="https://www.pinterest.com" target="_blank" rel="noopener">${esc(t('pin'))} ↗</a>
+      </div>
+    </div>
+  </article>`).join('');
+
+const el=(sel,root=document)=>root.querySelector(sel);
+async function deal(id){
+  const sec=SECTIONS.find(s=>s.id===id), env=el(`.env[data-s="${id}"]`), card=el('.card',env), pic=el('.pic',env);
+  card.classList.add('in');
+  const wait=new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:420));
+  let p=null;
+  try{await loadPool(sec); p=pick(id)}catch{}
+  if(p){ // preload so the card comes back up with the picture ready
+    await new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=p.img});
+  }
+  await wait;
+  if(p){
+    current[id]=p;
+    pic.innerHTML=`<img alt="${esc(p.desc||t(id))}" src="${esc(p.img)}">`;
+    el(`[data-pin="${id}"]`).href = p.id.startsWith('demo') ? 'https://www.pinterest.com' : pinUrl(p.id);
+  }else{
+    current[id]=null; pic.innerHTML=`<p>${esc(t('error'))}</p>`;
+  }
+  syncSaveBtn(id);
+  card.classList.remove('in');
+}
+function syncSaveBtn(id){
+  const b=el(`[data-save="${id}"]`), on=!!current[id]&&saved.some(s=>s.id===current[id].id);
+  b.setAttribute('aria-pressed',on); b.textContent=t(on?'isSaved':'save'); b.disabled=!current[id];
+}
+
+/* ---------- Saved folder ---------- */
+function toggleSave(id){
+  const p=current[id]; if(!p) return;
+  const i=saved.findIndex(s=>s.id===p.id);
+  if(i>=0) saved.splice(i,1); else saved.unshift({...p,sec:id,at:Date.now()});
+  store.set('zil-saved',saved); syncSaveBtn(id); renderSaved();
+}
+function renderSaved(){
+  el('#count').textContent=saved.length;
+  el('#savedGrid').innerHTML = saved.length ? saved.map(s=>`
+    <figure class="sv env" data-s="${esc(s.sec)}" style="height:auto;margin:0">
+      <img src="${esc(s.img)}" alt="${esc(s.desc)}" loading="lazy">
+      <span class="tag">${esc(t(s.sec))}</span>
+      <div class="row">
+        <a href="${s.id.startsWith('demo')?'https://www.pinterest.com':pinUrl(s.id)}" target="_blank" rel="noopener">${esc(t('open'))} ↗</a>
+        <button type="button" data-remove="${esc(s.id)}">${esc(t('remove'))}</button>
+      </div>
+    </figure>`).join('') : `<p class="empty">${esc(t('empty'))}</p>`;
+}
+function panel(open){
+  el('#panel').classList.toggle('open',open); el('#scrim').classList.toggle('open',open);
+  el('#panel').setAttribute('aria-hidden',!open); if(open) el('#closeSaved').focus();
+}
+
+/* ---------- Language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  SECTIONS.forEach(s=>{el(`[data-shuffle="${s.id}"]`).setAttribute('aria-label',t(s.id)); syncSaveBtn(s.id); if(current[s.id]===null) el(`.env[data-s="${s.id}"] .pic`).innerHTML=`<p>${esc(t('error'))}</p>`});
+  renderSaved();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const sh=e.target.closest('[data-shuffle]'); if(sh) return deal(sh.dataset.shuffle);
+  const sv=e.target.closest('[data-save]'); if(sv) return toggleSave(sv.dataset.save);
+  const rm=e.target.closest('[data-remove]'); if(rm){saved=saved.filter(s=>s.id!==rm.dataset.remove);store.set('zil-saved',saved);renderSaved();SECTIONS.forEach(s=>syncSaveBtn(s.id));return}
+  const lg=e.target.closest('[data-lang]'); if(lg){lang=lg.dataset.lang;store.set('zil-lang',lang);applyLang();return}
+});
+el('#shuffle').addEventListener('click',()=>SECTIONS.forEach((s,i)=>setTimeout(()=>deal(s.id),i*90)));
+el('#openSaved').addEventListener('click',()=>panel(true));
+el('#closeSaved').addEventListener('click',()=>panel(false));
+el('#scrim').addEventListener('click',()=>panel(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
+
+applyLang();
+SECTIONS.forEach(s=>deal(s.id));
+}
+</script>
+</body>
+</html>

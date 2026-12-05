@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-05",
+  "note": "Public Pinterest boards each envelope draws pins from. Refreshed weekly by a scheduled Claude task.",
+  "sections": {
+    "fonts": [
+      "kate_plows/typeface-posters",
+      "hanfredz/font-poster",
+      "timuth/font-type-poster"
+    ],
+    "colours": [
+      "creativeartlaura/color-palettes",
+      "sarahrenaeclark/color-palettes",
+      "jennpeters408/color-palettes",
+      "irenepouwnl/color-palettesinspiration",
+      "sheepishness/colour-palettes"
+    ],
+    "poster": [
+      "canva/poster-designs",
+      "anniriitta/posters",
+      "didi_kasa/graphic-design-posters",
+      "lpyply/abstract-poster",
+      "dutchdesignsaus/pinprint"
+    ],
+    "comp": [
+      "dianadeeosborne/great-photo-compositions",
+      "oscarleos/composition",
+      "burdevelyn/photo-compositions",
+      "yangvue/photography-composition"
+    ]
+  }
+}
