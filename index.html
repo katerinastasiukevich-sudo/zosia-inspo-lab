@@ -73,24 +73,22 @@ h1 span{display:block}
 .scrim.open{opacity:1;pointer-events:auto}
 footer{margin-top:40px;color:var(--mute);font-size:13px}
 
-/* ---------- Gift wrap intro ---------- */
-#gift{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer}
-#gift .paper{position:absolute;top:0;bottom:0;width:50.5%;background-color:#e8341a;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Crect x='12' y='6' width='4' height='16' rx='2'/%3E%3Crect x='6' y='12' width='16' height='4' rx='2'/%3E%3Ccircle cx='42' cy='42' r='3'/%3E%3C/g%3E%3Ccircle cx='42' cy='14' r='2' fill='%23ffd400'/%3E%3Ccircle cx='14' cy='42' r='2' fill='%23ffd400'/%3E%3C/svg%3E");
-  transition:transform .9s cubic-bezier(.7,0,.25,1)}
-#gift .l{left:0;box-shadow:inset -18px 0 30px -20px rgba(0,0,0,.45)}
-#gift .r{right:0;box-shadow:inset 18px 0 30px -20px rgba(0,0,0,.45)}
-#gift .rib{position:absolute;background:#ffd400;box-shadow:0 0 0 3px #f0b400 inset;transition:transform .7s cubic-bezier(.7,0,.3,1)}
-#gift .v{left:calc(50% - 34px);width:68px;top:0;bottom:0}
-#gift .h{top:calc(50% - 34px);height:68px;left:0;right:0}
-#gift .bow{position:absolute;left:50%;top:50%;width:min(340px,70vw);transform:translate(-50%,-56%);overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+/* ---------- Gift wrap intro: flat paper in the four envelope colours, black ribbon, big bow ---------- */
+#gift{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer;font-family:Archivo,system-ui,sans-serif}
+#gift .paper{position:absolute;top:0;bottom:0;width:50.5%;transition:transform .9s cubic-bezier(.7,0,.25,1)}
+#gift .l{left:0;background:linear-gradient(to bottom,var(--fonts) 50%,var(--poster) 50%)}
+#gift .r{right:0;background:linear-gradient(to bottom,var(--colours) 50%,var(--comp) 50%)}
+#gift .rib{position:absolute;background:#111;transition:transform .7s cubic-bezier(.7,0,.3,1)}
+#gift .v{left:calc(50% - 48px);width:96px;top:0;bottom:0}
+#gift .h{top:calc(50% - 48px);height:96px;left:0;right:0}
+#gift .bow{position:absolute;left:50%;top:50%;width:min(640px,82vw);transform:translate(-50%,-49.5%);overflow:visible}
 #gift .bow g{transform-box:fill-box;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .6s}
 #gift .lp{transform-origin:100% 50%}#gift .rp{transform-origin:0 50%}
 #gift .lt{transform-origin:100% 0}#gift .rt{transform-origin:0 0}#gift .kn{transform-origin:50% 50%}
-#gift .tag{position:absolute;left:calc(50% + 40px);top:calc(50% + 46px);background:#fff;color:#111;padding:14px 22px 14px 30px;border-radius:4px 14px 14px 4px;transform:rotate(-7deg);transform-origin:0 0;font-weight:900;font-stretch:125%;font-size:clamp(18px,2.2vw,26px);line-height:1.1;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .5s}
-#gift .tag::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#e8341a}
-#gift .tag small{display:block;font-weight:500;font-stretch:100%;font-size:14px;color:#5d5d58;margin-top:4px}
-#gift .hintx{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#fff;font-weight:700;font-size:14px;transition:opacity .4s}
+#gift .tag{position:absolute;left:calc(50% + min(150px,20vw));top:calc(50% + min(120px,16vw));background:#fbfbf8;color:#111;border:3px solid #111;padding:16px 26px 16px 40px;border-radius:6px 22px 22px 6px;transform:rotate(-6deg);transform-origin:0 0;font-weight:900;font-stretch:125%;font-size:clamp(22px,2.6vw,36px);line-height:1;letter-spacing:-.01em;transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .5s;max-width:calc(50vw - min(150px,20vw) - 40px)}
+#gift .tag::before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#111}
+#gift .tag small{display:block;font-weight:500;font-stretch:100%;font-size:15px;letter-spacing:0;color:#5d5d58;margin-top:8px}
+#gift .hintx{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fbfbf8;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;white-space:nowrap;transition:opacity .4s}
 #gift.untie .lp{transform:rotate(-70deg) scale(.15);opacity:0}
 #gift.untie .rp{transform:rotate(70deg) scale(.15);opacity:0}
 #gift.untie .kn{transform:scale(0);opacity:0}
@@ -102,6 +100,7 @@ footer{margin-top:40px;color:var(--mute);font-size:13px}
 #gift.slide .h{transform:translateX(105%)}
 #gift.open .l{transform:translateX(-101%)}
 #gift.open .r{transform:translateX(101%)}
+@media(max-width:600px){#gift .tag{left:16px;right:16px;top:auto;bottom:90px;max-width:none;transform:rotate(-3deg)}}
 body.wrapped{overflow:hidden}
 @media(max-width:1080px){.rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header{grid-template-columns:1fr}.tools{justify-content:flex-start}.rack{grid-template-columns:1fr}.env{height:600px}}
@@ -113,11 +112,11 @@ body.wrapped{overflow:hidden}
   <div class="paper l"></div><div class="paper r"></div>
   <div class="rib v"></div><div class="rib h"></div>
   <svg class="bow" viewBox="0 0 260 200" aria-hidden="true">
-    <g class="lt"><path d="M122 104 L84 196 L100 186 L110 200 L136 108Z" fill="#ffd400" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/></g>
-    <g class="rt"><path d="M138 104 L176 196 L160 186 L150 200 L124 108Z" fill="#ffd400" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/></g>
-    <g class="lp"><path d="M126 96 C78 18 14 30 22 84 C28 128 82 120 126 100Z" fill="#ffd400" stroke="#e0a800" stroke-width="3"/><path d="M118 96 C84 52 44 50 42 82" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/></g>
-    <g class="rp"><path d="M134 96 C182 18 246 30 238 84 C232 128 178 120 134 100Z" fill="#ffd400" stroke="#e0a800" stroke-width="3"/><path d="M142 96 C176 52 216 50 218 82" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/></g>
-    <g class="kn"><rect x="110" y="80" width="40" height="38" rx="12" fill="#ffd400" stroke="#e0a800" stroke-width="3"/></g>
+    <g class="lt"><path d="M120 104 L80 198 L98 186 L110 200 L138 108Z" fill="#fbfbf8" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g>
+    <g class="rt"><path d="M140 104 L180 198 L162 186 L150 200 L122 108Z" fill="#fbfbf8" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g>
+    <g class="lp"><path d="M126 94 C76 10 8 22 14 82 C20 132 84 122 126 104Z" fill="#fbfbf8" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M114 96 C84 50 40 44 34 80" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="rp"><path d="M134 94 C184 10 252 22 246 82 C240 132 176 122 134 104Z" fill="#fbfbf8" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M146 96 C176 50 220 44 226 80" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="kn"><rect x="110" y="79" width="40" height="40" rx="10" fill="#fbfbf8" stroke="#111" stroke-width="3.5"/></g>
   </svg>
   <div class="tag"><span data-t="tag">Merry Christmas, Zosia</span><small data-t="tagfrom">a little lab of inspiration, just for you</small></div>
   <div class="hintx" data-t="unwrap">Unwrapping…</div>
