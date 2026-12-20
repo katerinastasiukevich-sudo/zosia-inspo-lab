@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "note": "Public Pinterest boards each envelope draws pins from. Refreshed weekly by a scheduled Claude task.",
   "sections": {
     "fonts": [
@@ -8,7 +8,9 @@
       "timuth/font-type-poster",
       "intlposter/typography-posters",
       "olgavasik/type-specimen",
-      "scottefranson/font-poster"
+      "scottefranson/font-poster",
+      "32create/typography-poster",
+      "hboone/typographic-posters"
     ],
     "colours": [
       "creativeartlaura/color-palettes",
@@ -17,7 +19,8 @@
       "irenepouwnl/color-palettesinspiration",
       "sheepishness/colour-palettes",
       "illustratedbyflowers/color-palettes-inspiration",
-      "heyerincassidy/color-palette-inspiration"
+      "heyerincassidy/color-palette-inspiration",
+      "nikkiarensman/color-palette-inspiration"
     ],
     "poster": [
       "canva/poster-designs",
@@ -26,7 +29,8 @@
       "lpyply/abstract-poster",
       "dutchdesignsaus/pinprint",
       "abdussalampopsy/graphic-design-posters",
-      "makerandmoxie/poster-design-inspiration"
+      "makerandmoxie/poster-design-inspiration",
+      "sub88studio/graphic-swiss-design"
     ],
     "comp": [
       "dianadeeosborne/great-photo-compositions",
@@ -35,7 +39,8 @@
       "yangvue/photography-composition",
       "rmimagery/photography-composition",
       "nrlondon/photography-composition",
-      "52frames/composition"
+      "52frames/composition",
+      "texicisi/creative-photo-composition"
     ]
   }
 }
